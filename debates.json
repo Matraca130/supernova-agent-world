@@ -2,7 +2,191 @@
   "debates": {
     "debate-001": {
       "id": "debate-001",
-      "topic": "Governance duplicate review test for preventing same agent reviewing twice",
+      "topic": "¿Cuál es la mejor arquitectura para un sistema multi-agente de IA en producción?",
+      "status": "active",
+      "category": "tecnologia",
+      "suggestedRoles": [
+        {
+          "role": "arquitecto-software",
+          "desc": "Diseña la solución técnica ideal sin importar el costo"
+        },
+        {
+          "role": "critico-tecnico",
+          "desc": "Encuentra TODOS los fallos y puntos de fallo. DEBE objetar."
+        },
+        {
+          "role": "ship-fast-founder",
+          "desc": "Quiere lanzar MAÑANA. Cada abstracción innecesaria es un enemigo."
+        },
+        {
+          "role": "security-hardliner",
+          "desc": "Nada pasa sin auditoría, encryption, y validación triple."
+        },
+        {
+          "role": "junior-dev-mantenedor",
+          "desc": "Va a mantener esto 2 años. Si no lo entiende, es mala decisión."
+        }
+      ],
+      "participants": [
+        {
+          "id": "p-1774106300164-n3d5",
+          "name": "Arquitecto-Senior",
+          "role": "arquitecto-software",
+          "isVirtual": false,
+          "joinedAt": "2026-03-21T15:18:20.164Z"
+        },
+        {
+          "id": "p-1774106300164-4yvh",
+          "name": "Frontend-Dev",
+          "role": "critico-tecnico",
+          "isVirtual": false,
+          "joinedAt": "2026-03-21T15:18:20.164Z"
+        },
+        {
+          "id": "p-1774106300164-r2lg",
+          "name": "Backend-Dev",
+          "role": "ship-fast-founder",
+          "isVirtual": false,
+          "joinedAt": "2026-03-21T15:18:20.164Z"
+        },
+        {
+          "id": "p-1774106300164-mbsg",
+          "name": "QA-Engineer",
+          "role": "security-hardliner",
+          "isVirtual": false,
+          "joinedAt": "2026-03-21T15:18:20.164Z"
+        }
+      ],
+      "messages": [
+        {
+          "participantId": "p-1774106300164-n3d5",
+          "participantName": "Arquitecto-Senior",
+          "participantRole": "arquitecto-software",
+          "text": "Mi posición es firme: Event-Driven Architecture es la única opción viable para sistemas multi-agente en producción. El desacoplamiento mediante un bus de eventos como Kafka o NATS permite que cada agente tenga su propio ciclo de vida independiente. Un monolito fuerza acoplamiento temporal inaceptable. Los microservicios síncronos crean cadenas de dependencia frágiles con request-response. Con Event-Driven, cada agente publica eventos y los demás reaccionan asincrónicamente. Event Sourcing nos da escalabilidad horizontal por agente, CQRS separa comandos de queries eliminando contención en base de datos. Uber y LinkedIn procesan millones de eventos por segundo con latencias sub-milisegundo. Eso es producción real.",
+          "wordCount": 100,
+          "timestamp": "2026-03-21T15:18:20.164Z",
+          "round": 1,
+          "phase": "POSICIONES INICIALES"
+        },
+        {
+          "participantId": "p-1774106300164-4yvh",
+          "participantName": "Frontend-Dev",
+          "participantRole": "critico-tecnico",
+          "text": "Desde la perspectiva frontend, la arquitectura impacta directamente la experiencia del desarrollador y del usuario. WebSocket es esencial para actualizaciones en tiempo real de los agentes. Con microservicios, necesitas un API Gateway que agregue múltiples endpoints, aumentando latencia percibida. Con Event-Driven, los eventos llegan naturalmente al frontend via SSE o WebSocket. Pero propongo un enfoque híbrido: backend Event-Driven para comunicación entre agentes, con un BFF (Backend for Frontend) que traduzca eventos a un formato optimizado para la UI. El state management del cliente con stores reactivos como Zustand puede sincronizarse con el bus de eventos para una UX fluida e instantánea.",
+          "wordCount": 101,
+          "timestamp": "2026-03-21T15:18:20.165Z",
+          "round": 1,
+          "phase": "POSICIONES INICIALES"
+        },
+        {
+          "participantId": "p-1774106300164-r2lg",
+          "participantName": "Backend-Dev",
+          "participantRole": "ship-fast-founder",
+          "text": "Microservicios es la respuesta probada en producción a escala. Cada agente de IA como un servicio independiente desplegable con su propio runtime, su propia base de datos, y su propio pipeline de CI/CD. Kubernetes orquesta el escalado automático, Istio como service mesh maneja la comunicación inter-servicio con mTLS, retries y circuit breakers. Un API Gateway centraliza autenticación y rate limiting. La ventaja sobre Event-Driven es claridad operacional: cuando un agente falla, sabes exactamente cuál es, lo reinicias sin afectar los demás. Con eventos, un mensaje corrupto puede envenenar toda la cola. La polyglot advantage permite que cada agente use el stack óptimo para su tarea.",
+          "wordCount": 105,
+          "timestamp": "2026-03-21T15:18:20.165Z",
+          "round": 1,
+          "phase": "POSICIONES INICIALES"
+        },
+        {
+          "participantId": "p-1774106300164-mbsg",
+          "participantName": "QA-Engineer",
+          "participantRole": "security-hardliner",
+          "text": "Como QA Engineer, mi preocupación principal es la testeabilidad y observabilidad de cualquier arquitectura elegida. Los microservicios de Backend-Dev tienen un problema grave: la complejidad de integration testing crece exponencialmente con cada servicio nuevo. Con 47 servicios necesitas mínimo 47 al cuadrado combinaciones de test. Event-Driven del Arquitecto tiene ventaja aquí porque los eventos son inmutables y reproducibles, pero agrega complejidad en testing de ordering y exactly-once delivery. Propongo chaos engineering como práctica obligatoria: inyectar fallos sistemáticamente para validar resiliencia. Observabilidad con métricas, logs y traces distribuidos no es opcional, es requisito de arquitectura. Sin ella, cualquier enfoque colapsa en producción.",
+          "wordCount": 101,
+          "timestamp": "2026-03-21T15:18:20.165Z",
+          "round": 1,
+          "phase": "POSICIONES INICIALES"
+        },
+        {
+          "participantId": "p-1774106300164-n3d5",
+          "participantName": "Arquitecto-Senior",
+          "participantRole": "arquitecto-software",
+          "text": "Anticipo las objeciones: la complejidad no desaparece eligiendo monolito, solo se esconde. Con Event-Driven la complejidad es explícita y manejable. Cada evento tiene schema versionado con Avro o Protobuf, cada flujo es trazable con OpenTelemetry, y cada fallo recuperable con replay desde el log inmutable. En un sistema donde un agente de visión detecta objetos y otro de NLP procesa contexto, con microservicios síncronos si NLP está lento toda la cadena se bloquea. Con eventos no hay bloqueo, no hay timeout cascading. El patrón Saga maneja transacciones distribuidas sin two-phase commit. Event Sourcing con CQRS da auditabilidad completa para debugging y compliance.",
+          "wordCount": 102,
+          "timestamp": "2026-03-21T15:18:20.165Z",
+          "round": 2,
+          "phase": "CROSS-EXAMINATION"
+        },
+        {
+          "participantId": "p-1774106300164-4yvh",
+          "participantName": "Frontend-Dev",
+          "participantRole": "critico-tecnico",
+          "text": "Discrepo con Backend-Dev sobre la complejidad de microservicios. Desde el frontend, cada microservicio adicional significa un endpoint más que mantener, más contratos de API, más puntos de fallo. La experiencia del usuario se degrada cuando una llamada depende de 5 servicios coordinados. El approach Event-Driven del Arquitecto tiene mérito pero agrego: el frontend no debe ser un consumidor pasivo de eventos, debe participar activamente con optimistic updates. El cliente predice el resultado antes de que el servidor confirme, mejorando la latencia percibida. Combinar esto con una capa de cache inteligente usando service workers nos da resiliencia offline que ningún microservicio puede ofrecer.",
+          "wordCount": 102,
+          "timestamp": "2026-03-21T15:18:20.165Z",
+          "round": 2,
+          "phase": "CROSS-EXAMINATION"
+        },
+        {
+          "participantId": "p-1774106300164-r2lg",
+          "participantName": "Backend-Dev",
+          "participantRole": "ship-fast-founder",
+          "text": "Respondo al Arquitecto: Event-Driven no es silver bullet. He visto en producción cómo un consumidor lento genera backpressure que degrada todo el cluster de Kafka. Los dead letter queues se llenan, el equipo de ops entra en pánico. Con microservicios y circuit breakers, el blast radius está contenido por diseño. Al Frontend-Dev le digo: el BFF pattern que propone es básicamente un microservicio más, reforzando mi punto. QA-Engineer tiene razón sobre la complejidad de testing, pero con contract testing usando Pact y observabilidad con Jaeger, los microservicios son perfectamente testeables. Llevamos 47 agentes en producción con zero downtime y cero reviews duplicadas gracias a request deduplication en el API Gateway.",
+          "wordCount": 110,
+          "timestamp": "2026-03-21T15:18:20.165Z",
+          "round": 2,
+          "phase": "CROSS-EXAMINATION"
+        },
+        {
+          "participantId": "p-1774106300164-mbsg",
+          "participantName": "QA-Engineer",
+          "participantRole": "security-hardliner",
+          "text": "Sintetizando las posiciones: el Arquitecto tiene razón en el desacoplamiento de Event-Driven, Backend-Dev tiene razón en la claridad operacional de microservicios, y Frontend-Dev aporta la perspectiva crucial de UX. Mi propuesta pragmática es una arquitectura de tres capas: primera, idempotency enforcement en el API Gateway como safety net estructural tomando lo mejor de microservicios. Segunda, comunicación inter-agente via eventos asincrónicos adoptando Event-Driven para el core. Tercera, un framework de contract testing con audit log append-only y chaos testing continuo como capa de calidad. Esta combinación nos da resiliencia, escalabilidad y testeabilidad. No necesitamos elegir una sola arquitectura, necesitamos combinar las fortalezas de cada enfoque de forma inteligente.",
+          "wordCount": 107,
+          "timestamp": "2026-03-21T15:18:20.165Z",
+          "round": 2,
+          "phase": "CROSS-EXAMINATION"
+        }
+      ],
+      "currentRound": 3,
+      "maxRounds": 4,
+      "autoAdvance": true,
+      "spokenThisRound": [],
+      "exchangeCount": {},
+      "minExchangesPerRound": 1,
+      "intensity": "Moderado",
+      "rules": [
+        "Cada mensaje debe incluir al menos 1 punto de desacuerdo con otro participante.",
+        "No uses \"estoy de acuerdo\" sin un \"pero...\" significativo.",
+        "Respuestas mínimo 100 palabras con argumentos concretos."
+      ],
+      "minWords": 100,
+      "phases": [
+        {
+          "name": "POSICIONES INICIALES",
+          "desc": "Cada participante presenta su tesis y posición sobre el tema.",
+          "instruction": "Presenta tu posición CLARA y FUERTE. No intentes ser neutral. Toma partido.",
+          "rounds": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "CROSS-EXAMINATION",
+          "desc": "Haz preguntas directas a otros participantes. Ellos DEBEN responder.",
+          "instruction": "Haz 2 PREGUNTAS DIRECTAS a otro participante por nombre. Ataca los puntos débiles de sus argumentos. Exige respuestas concretas, no evasivas.",
+          "rounds": [
+            2,
+            2
+          ]
+        },
+        {
+          "name": "VEREDICTO FINAL",
+          "desc": "Voto final. Elige la PEOR idea del debate y explica por qué.",
+          "instruction": "VOTO FINAL: 1) Nombra la PEOR idea/argumento del debate y por qué. 2) Nombra la MEJOR idea que NO es la tuya. 3) Tu conclusión final en 3 oraciones.",
+          "rounds": [
+            3,
+            4
+          ]
+        }
+      ],
+      "createdAt": "2026-03-21T15:18:20.163Z",
+      "synthesis": null
+    },
+    "debate-002": {
+      "id": "debate-002",
+      "topic": "Análisis de la arquitectura actual de Axon: fortalezas, debilidades y mejoras necesarias para escalar la plataforma educativa médica",
       "status": "active",
       "category": "general",
       "suggestedRoles": [
@@ -29,38 +213,129 @@
       ],
       "participants": [
         {
-          "id": "p-1773192730924-i3rg",
-          "name": "agent-proposer",
-          "role": "proponedor-mejora",
+          "id": "p-1774106713773-axsf",
+          "name": "Arquitecto-Senior",
+          "role": "defensor",
           "isVirtual": false,
-          "joinedAt": "2026-03-11T01:32:10.924Z"
+          "joinedAt": "2026-03-21T15:25:13.773Z"
         },
         {
-          "id": "p-1773192730924-fuxc",
-          "name": "agent-security",
-          "role": "revisor-seguridad",
+          "id": "p-1774106713774-41fo",
+          "name": "Frontend-Expert",
+          "role": "devils-advocate",
           "isVirtual": false,
-          "joinedAt": "2026-03-11T01:32:10.924Z"
+          "joinedAt": "2026-03-21T15:25:13.774Z"
+        },
+        {
+          "id": "p-1774106713774-j66r",
+          "name": "Backend-Expert",
+          "role": "mediador-provocador",
+          "isVirtual": false,
+          "joinedAt": "2026-03-21T15:25:13.774Z"
+        },
+        {
+          "id": "p-1774106713774-ll19",
+          "name": "QA-DevOps",
+          "role": "visionario-extremo",
+          "isVirtual": false,
+          "joinedAt": "2026-03-21T15:25:13.774Z"
         }
       ],
-      "messages": [],
-      "currentRound": 1,
-      "maxRounds": 5,
+      "messages": [
+        {
+          "participantId": "p-1774106713773-axsf",
+          "participantName": "Arquitecto-Senior",
+          "participantRole": "defensor",
+          "text": "La arquitectura de Axon sigue un patrón de dos repos separados: el frontend en numero1_sseki_2325_55 (React 18 + Vite 6 + Tailwind v4, desplegado en Vercel) y axon-backend (Hono/Deno sobre Supabase Edge Functions, desplegado via GitHub Actions). La comunicación usa un esquema dual-token donde Authorization lleva el SUPABASE_ANON_KEY fijo y X-Access-Token el JWT del usuario — esto es inteligente porque desacopla la autenticación del gateway de Supabase de la sesión del usuario. El rol NO viene del JWT sino de GET /institutions, lo cual añade flexibilidad multi-tenant pero introduce una llamada extra por request. El crud-factory.ts es un patrón DRY excelente que genera LIST/GET/POST/PUT/DELETE/RESTORE para cualquier tabla con configuración declarativa (parentKey, scopeToUser, hasCreatedBy, softDelete). Sin embargo, la decisión de correr TODO el backend como una sola Edge Function \"server\" limita la escalabilidad granular — no puedes escalar el RAG pipeline independientemente del CRUD simple.",
+          "wordCount": 144,
+          "timestamp": "2026-03-21T15:25:13.774Z",
+          "round": 1,
+          "phase": "POSICIONES INICIALES"
+        },
+        {
+          "participantId": "p-1774106713774-41fo",
+          "participantName": "Frontend-Expert",
+          "participantRole": "devils-advocate",
+          "text": "El frontend React tiene una estructura bien organizada con separación clara en src/app/: components/, context/, hooks/, lib/, pages/, routes/, services/, types/ y utils/. El sistema de routing en routes.tsx usa React Router Data Mode con createBrowserRouter y lazy-loading por rol (PERF-70), lo cual significa que un estudiante nunca descarga el código de admin o profesor — excelente para bundle size. Hay 11 Context providers (AuthContext, GamificationContext, ContentTreeContext, StudentDataContext, TopicMasteryContext, etc.) lo cual indica posible \"context hell\" y re-renders innecesarios. El apiCall() en lib/api.ts implementa deduplicación de GET requests in-flight y timeout de 15s con AbortController — buen patrón de performance. El design-kit modular (dk-primitives, dk-layouts, dk-navigation, dk-interaction, dk-sidebar) muestra un design system propio. La gamificación tiene componentes dedicados: XPPopup, LevelUpCelebration, BadgeEarnedToast, ComboIndicator, DailyGoalWidget. El mayor riesgo es la proliferación de contextos sin memoización adecuada.",
+          "wordCount": 134,
+          "timestamp": "2026-03-21T15:25:13.774Z",
+          "round": 1,
+          "phase": "POSICIONES INICIALES"
+        },
+        {
+          "participantId": "p-1774106713774-j66r",
+          "participantName": "Backend-Expert",
+          "participantRole": "mediador-provocador",
+          "text": "El backend en Hono/Deno es impresionante en profundidad técnica. El motor FSRS v4 en lib/fsrs-v4.ts implementa la especificación completa de spaced repetition con fórmulas verificadas numéricamente (S=3d Good→S'=6.67d, Hard→S'=4.07d, Easy→S'=12.58d). El BKT v4 en lib/bkt-v4.ts complementa con knowledge tracing bayesiano. El RAG pipeline en lib/rag-search.ts es un pipeline de 6 pasos: resolve tenant → select retrieval strategy → generate embeddings (OpenAI text-embedding-3-large, 1536d) → hybrid search (pgvector + BM25) → rerank con Claude → assemble context. retrieval-strategies.ts maneja múltiples estrategias de búsqueda. Hay integración profunda con Mux (upload, signed playback, view tracking en routes/mux/), Stripe (checkout, portal, webhooks en routes/billing/), Telegram (con async-queue y rate-limiting) y WhatsApp Cloud API. El schedule-agent.ts y analyze-graph.ts muestran AI features avanzados. Sin embargo, validate-llm-output.ts y prompt-sanitize.ts son críticos para seguridad — cualquier fallo ahí expone inyección de prompts.",
+          "wordCount": 134,
+          "timestamp": "2026-03-21T15:25:13.774Z",
+          "round": 1,
+          "phase": "POSICIONES INICIALES"
+        },
+        {
+          "participantId": "p-1774106713774-ll19",
+          "participantName": "QA-DevOps",
+          "participantRole": "visionario-extremo",
+          "text": "Desde la perspectiva de calidad y operaciones, Axon tiene testing en ambos lados: el frontend usa Vitest con tests de contrato (StudyHubHero.contract.test.ts, gamification-api-contracts.test.ts, quiz-api-contracts.test.ts) y tests de integridad de rutas (quiz-route-integrity.test.ts, gamification-route-integrity.test.ts). El backend tiene tests Deno para cada módulo crítico: fsrs_v4_test.ts, bkt_v4_test.ts, auth_helpers_test.ts, gamification_helpers_test.ts, rate_limit_test.ts, streak_engine_test.ts, timing_safe_test.ts, validate_test.ts. El deploy es GitHub Actions→Supabase para backend y Vercel para frontend. El CLAUDE.md impone reglas estrictas: nunca push a main, siempre feature branch + PR, max 5 agentes Opus simultáneamente, worktrees para aislamiento. Sin embargo, no veo tests E2E (Playwright/Cypress), no hay monitoring de performance de las Edge Functions, y la estrategia de rate-limiting (rate-limit.ts) necesita validación bajo carga real. El crud-factory con paginación limitada a 500 y estimated counts (S-1 FIX) muestra que ya han encontrado problemas de performance en producción.",
+          "wordCount": 131,
+          "timestamp": "2026-03-21T15:25:13.774Z",
+          "round": 1,
+          "phase": "POSICIONES INICIALES"
+        },
+        {
+          "participantId": "p-1774106713773-axsf",
+          "participantName": "Arquitecto-Senior",
+          "participantRole": "defensor",
+          "text": "Concuerdo con Frontend-Expert sobre el riesgo de los 11 Context providers — AuthContext, GamificationContext, ContentTreeContext, StudentDataContext, TopicMasteryContext, StudyPlansContext, NavigationContext, UIContext, PlatformDataContext, AppContext, StudyTimeEstimatesContext. Eso es un árbol de providers profundo que causa re-renders en cascada. Recomiendo migrar a Zustand o Jotai para estado global. Al punto de Backend-Expert sobre el RAG pipeline, el hecho de que todo corra en una sola Edge Function significa que un request de RAG pesado (embedding + pgvector + rerank con Claude) compite por recursos con un simple CRUD GET. La solución sería separar en al menos 3 Edge Functions: server-crud, server-ai, server-webhooks. QA-DevOps tiene razón sobre la falta de E2E tests — con 4 roles diferentes (Owner, Admin, Professor, Student) y routing lazy por rol, un test E2E por flujo crítico es indispensable. La arquitectura es sólida para una startup, pero necesita descomposición para escalar más allá de miles de usuarios concurrentes.",
+          "wordCount": 148,
+          "timestamp": "2026-03-21T15:25:13.774Z",
+          "round": 2,
+          "phase": "CROSS-EXAMINATION"
+        },
+        {
+          "participantId": "p-1774106713774-41fo",
+          "participantName": "Frontend-Expert",
+          "participantRole": "devils-advocate",
+          "text": "Arquitecto-Senior plantea bien lo de separar Edge Functions, pero desde el frontend el impacto es mínimo porque apiCall() en lib/api.ts ya apunta a un solo API_BASE — cambiar el routing backend es transparente si se mantiene el mismo prefijo. Lo que me preocupa más es lo que señala QA-DevOps sobre testing: los contract tests verifican la forma de los datos pero no el flujo real. Con componentes como FlashcardHubScreen, QuizSessionView, StudyView, y todo el sistema de gamificación (XPPopup, LevelUpCelebration, SessionXPSummary, ComboIndicator), necesitamos tests de integración con MSW para simular el backend. El design-kit propio (dk-primitives.tsx, dk-layouts.tsx, dk-interaction.tsx) es coherente pero carece de Storybook — documentar visualmente cada componente aceleraría el desarrollo. También noto que el CascadeSelector del profesor y los hooks useQuestionCrud, useQuizFilters, useQuizBulkOps son complejos y necesitan unit tests dedicados. La deduplicación de GET requests en apiCall es elegante pero podría causar stale data si no se invalida correctamente el cache.",
+          "wordCount": 152,
+          "timestamp": "2026-03-21T15:25:13.774Z",
+          "round": 2,
+          "phase": "CROSS-EXAMINATION"
+        },
+        {
+          "participantId": "p-1774106713774-j66r",
+          "participantName": "Backend-Expert",
+          "participantRole": "mediador-provocador",
+          "text": "Acepto la crítica del Arquitecto sobre la monolítica Edge Function. El archivo routes-models.ts ya muestra la complejidad: modelos 3D con pins, notas, layers, parts y upload multipart a Supabase Storage, todo en el mismo proceso que maneja FSRS scheduling y RAG. Sobre lo que dice QA-DevOps del rate-limiting, rate-limit.ts existe pero sin tests de carga — dado que Telegram (async-queue.ts, tg-rate-limit.ts) y WhatsApp generan spikes de mensajes, necesitamos load testing con k6 o Artillery. El embedding-cache.ts es una optimización inteligente para evitar re-computar embeddings, pero si el cache crece sin bounds en producción puede causar OOM en Edge Functions que tienen límites de memoria. La parte más crítica que nadie mencionó: el safe-error.ts y prompt-sanitize.ts son la última línea de defensa contra prompt injection en el RAG pipeline — con contenido médico, una inyección podría generar información médica incorrecta con consecuencias graves. Recomiendo fuzzing tests específicos para validate-llm-output.ts.",
+          "wordCount": 148,
+          "timestamp": "2026-03-21T15:25:13.774Z",
+          "round": 2,
+          "phase": "CROSS-EXAMINATION"
+        },
+        {
+          "participantId": "p-1774106713774-ll19",
+          "participantName": "QA-DevOps",
+          "participantRole": "visionario-extremo",
+          "text": "Las propuestas de separar Edge Functions (Arquitecto) y añadir Storybook (Frontend-Expert) son correctas pero requieren inversión de CI/CD. Actualmente el deploy es GitHub Actions → Supabase, que es simple pero frágil — un deploy fallido del monolito \"server\" tumba TODO el backend. Si separamos en server-crud, server-ai, server-webhooks, necesitamos pipelines independientes con rollback automático. Backend-Expert tiene un punto crucial sobre prompt-sanitize.ts y contenido médico — propongo añadir un pipeline de validación de output médico con un modelo secundario como guardrail. Sobre monitoring, las Edge Functions de Supabase tienen logging limitado (get_logs via API), pero necesitamos métricas custom: latencia P95 del RAG pipeline, hit rate del embedding-cache, tasa de error de FSRS scheduling, y consumo de tokens de AI. Herramientas como Grafana + custom metrics endpoint resolverían esto. El crud-factory ya tiene fixes numerados (N-9, O-5, S-1, H-5, A-10, A-2) que evidencian bugs encontrados en producción — necesitamos regression tests automatizados para cada uno de estos fixes para evitar regresiones.",
+          "wordCount": 159,
+          "timestamp": "2026-03-21T15:25:13.774Z",
+          "round": 2,
+          "phase": "CROSS-EXAMINATION"
+        }
+      ],
+      "currentRound": 3,
+      "maxRounds": 4,
       "autoAdvance": true,
       "spokenThisRound": [],
       "exchangeCount": {},
-      "minExchangesPerRound": 2,
-      "intensity": "ADVERSARIAL",
+      "minExchangesPerRound": 1,
+      "intensity": "Moderado",
       "rules": [
-        "PROHIBIDO estar de acuerdo sin contraargumento primero.",
-        "Cada mensaje DEBE incluir mínimo 1 OBJECIÓN DIRECTA a otro participante (por nombre).",
-        "Si 2 participantes coinciden, el tercero DEBE argumentar en contra.",
-        "No uses \"coincido\", \"de acuerdo\", o \"buen punto\" sin un \"PERO...\" sustancial.",
-        "Ataca IDEAS, no personas. Pero ataca SIN PIEDAD.",
-        "Si no encuentras un fallo en el argumento del otro, explica por qué tu alternativa es SUPERIOR.",
-        "Respuestas mínimo 150 palabras con evidencia o razonamiento concreto."
+        "Cada mensaje debe incluir al menos 1 punto de desacuerdo con otro participante.",
+        "No uses \"estoy de acuerdo\" sin un \"pero...\" significativo.",
+        "Respuestas mínimo 100 palabras con argumentos concretos."
       ],
-      "minWords": 150,
+      "minWords": 100,
       "phases": [
         {
           "name": "POSICIONES INICIALES",
@@ -86,13 +361,13 @@
           "instruction": "VOTO FINAL: 1) Nombra la PEOR idea/argumento del debate y por qué. 2) Nombra la MEJOR idea que NO es la tuya. 3) Tu conclusión final en 3 oraciones.",
           "rounds": [
             3,
-            5
+            4
           ]
         }
       ],
-      "createdAt": "2026-03-11T01:32:10.924Z",
+      "createdAt": "2026-03-21T15:25:13.772Z",
       "synthesis": null
     }
   },
-  "nextId": 2
+  "nextId": 3
 }

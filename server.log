@@ -1,0 +1,38 @@
+[dom. 22/03/2026  4:23:30.20] Starting Supernova Agent Server... 
+[embeddings] Failed to read .env file: ENOENT: no such file or directory, open 'C:\Users\petri\CHAT AGENT\supernova-agent-world\.env'
+[orchestrator-engine] Failed to read .env file: ENOENT: no such file or directory, open 'C:\Users\petri\CHAT AGENT\supernova-agent-world\.env'
+[triage-agent] Failed to read .env file: ENOENT: no such file or directory, open 'C:\Users\petri\CHAT AGENT\supernova-agent-world\.env'
+
+[1;35m╔═══════════════════════════════════════════════════════════╗
+║  ⚡ Multi-Agent Debate v3 — MCP Server                    ║
+╠═══════════════════════════════════════════════════════════╣
+║                                                           ║
+║  Dashboard:  http://localhost:3000/dashboard               ║
+║  Server:     http://localhost:3000                         ║
+║  MCP:        http://localhost:3000/mcp (Figma/Streamable)  ║
+║  SSE:        http://localhost:3000/sse (Claude Desktop)    ║
+║                                                           ║
+║  Features: Fases, Roles Antagonistas, Intensidad          ║
+║  Esperando conexiones de IAs...                           ║
+╚═══════════════════════════════════════════════════════════╝[0m
+
+^C[dom. 22/03/2026 20:42:13.81] Starting Supernova Agent Server... 
+[embeddings] Failed to read .env file: ENOENT: no such file or directory, open 'C:\Users\petri\CHAT AGENT\supernova-agent-world\.env'
+[orchestrator-engine] Failed to read .env file: ENOENT: no such file or directory, open 'C:\Users\petri\CHAT AGENT\supernova-agent-world\.env'
+[triage-agent] Failed to read .env file: ENOENT: no such file or directory, open 'C:\Users\petri\CHAT AGENT\supernova-agent-world\.env'
+
+[1;35m╔═══════════════════════════════════════════════════════════╗
+║  ⚡ Multi-Agent Debate v3 — MCP Server                    ║
+╠═══════════════════════════════════════════════════════════╣
+║                                                           ║
+║  Dashboard:  http://localhost:3000/dashboard               ║
+║  Server:     http://localhost:3000                         ║
+║  MCP:        http://localhost:3000/mcp (Figma/Streamable)  ║
+║  SSE:        http://localhost:3000/sse (Claude Desktop)    ║
+║                                                           ║
+║  Features: Fases, Roles Antagonistas, Intensidad          ║
+║  Esperando conexiones de IAs...                           ║
+╚═══════════════════════════════════════════════════════════╝[0m
+
+^C[lun. 23/03/2026 16:55:04.62] Starting Supernova Agent Server... 
+^C

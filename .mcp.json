@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "multi-agent-debate": {
+      "command": "node",
+      "args": ["mcp-server.js"],
+      "cwd": "C:\\Users\\petri\\CHAT AGENT\\supernova-agent-world"
+    }
+  }
+}
