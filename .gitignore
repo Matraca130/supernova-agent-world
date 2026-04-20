@@ -1,4 +1,26 @@
 node_modules/
 .env
+.env.local
+.env.*.local
 embeddings.json
 sessions/
+
+# Claude Code per-user permissions (NEVER commit)
+.claude/settings.local.json
+**/settings.local.json
+
+# Local MCP config (often contains absolute Windows paths)
+.mcp.json
+
+# Runtime artifacts
+*.log
+server.log
+
+# Windows-specific scripts (keep cross-platform alternatives instead)
+*.bat
+*.ps1
+
+# Credentials and secrets
+*.credentials.json
+*.token
+*.secret
