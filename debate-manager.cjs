@@ -805,6 +805,10 @@ function listDebates() {
     intensity: d.intensity || 'moderado',
     participants: d.participants.map(p => `${p.name} (${p.role})`),
     messageCount: d.messages.length,
+    // lastMessageAt is exposed here so /api/sessions can compute duration
+    // without re-reading the full debate via dm.read() — see mcp-server.js
+    // GET /api/sessions, polled by the dashboard every 3 s.
+    lastMessageAt: d.messages.length ? d.messages[d.messages.length - 1].timestamp : null,
     currentRound: d.currentRound,
     maxRounds: d.maxRounds,
     currentPhase: getCurrentPhase(d.currentRound, d.phases)?.name || null,

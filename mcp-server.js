@@ -1749,13 +1749,17 @@ async function startHttp(port) {
   // ── Session Management API ─────────────────────────────────────────
 
   app.get('/api/sessions', (req, res) => {
+    // Dashboard polls this every 3 s. Previously called dm.read(d.id) per
+    // debate, which built a full markdown render of EVERY message via `+=`
+    // string concatenation just to read the last message's timestamp —
+    // throwing 99% of the work away. listDebates() now exposes
+    // lastMessageAt directly, so we skip dm.read() entirely.
     const debates = dm.listDebates();
+    const now = Date.now();
     const result = debates
       .map(d => {
-        const full = dm.read(d.id);
-        const msgs = full.messages || [];
-        const lastTs = msgs.length ? new Date(msgs[msgs.length - 1].timestamp || d.createdAt) : new Date(d.createdAt);
-        const endTs = d.status === 'active' ? new Date() : lastTs;
+        const lastTs = d.lastMessageAt ? new Date(d.lastMessageAt) : new Date(d.createdAt);
+        const endTs = d.status === 'active' ? new Date(now) : lastTs;
         const duration = Math.round((endTs - new Date(d.createdAt)) / 1000);
         return { id: d.id, topic: d.topic, status: d.status, category: d.category, intensity: d.intensity, participants: d.participants, messageCount: d.messageCount, currentRound: d.currentRound, maxRounds: d.maxRounds, currentPhase: d.currentPhase, createdAt: d.createdAt, duration };
       })
